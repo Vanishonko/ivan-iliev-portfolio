@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schuurvondst: what's your type?</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Say yes or no to 12 cars and find out what kind of car idiot you are. 140 researched cars, from Integrale to Twingo.">
+<meta property="og:title" content="What's your type? The car taste quiz">
+<meta property="og:description" content="Say yes or no to 12 cars and find out what kind of car idiot you are. 140 researched cars, from Integrale to Twingo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.ivaniliev.online/shitbox">
+<meta property="og:image" content="https://www.ivaniliev.online/shitbox/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc917">
+<link rel="icon" href="/shitbox/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shitbox/fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161614);--ink:light-dark(#141412,#f5f4ee);--mute:light-dark(#5b5a54,#b2b0a6);--line:light-dark(#d9d7cd,#3b3a35);--soft:light-dark(#f1f0ea,#22221f);--link:light-dark(#0b3fa8,#9dbcff);--y:#ffc917;--k:#141412;--b:#0b3fa8;--r:#d3221b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.price,.plate{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(30px,4vw,40px)}h3{font-size:23px}
+p{margin:0}a{color:inherit}ul{margin:0;padding:0;list-style:none}
+button,select{font:600 16px/1.2 Barlow,Arial,sans-serif;color:inherit;min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.y :focus-visible,.y:focus-visible{outline-color:var(--k)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.y{background:var(--y);color:var(--k)}.bl{background:var(--b);color:#fff}.dk{background:#141412;color:#fff}
+.bl :focus-visible,.dk :focus-visible{outline-color:var(--y)}
+header{padding:10px max(5vw,16px);background:var(--y);color:var(--k)}
+header .in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
+.logo{display:flex;align-items:stretch;border:2px solid var(--k);border-radius:6px;overflow:hidden;text-decoration:none;margin-right:auto;font:800 24px/1 "Barlow Condensed","Arial Narrow",sans-serif}
+.logo i{background:var(--b);color:#fff;font:700 13px/1 Barlow,Arial;padding:0 6px;display:flex;align-items:end;padding-bottom:6px}.logo b{padding:8px 12px}
+nav{display:flex;flex-wrap:wrap;gap:0 18px}nav a{font-weight:600;text-decoration:none;padding:10px 0;border-bottom:3px solid transparent}nav a[aria-current]{border-color:var(--k)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:2px solid currentColor;background:none;border-radius:6px;padding:9px 18px;text-decoration:none;font-weight:600;min-height:44px}
+.btn.full{background:var(--k);color:#fff;border-color:var(--k)}.btn:hover{text-decoration:underline}
+.btn.on{background:var(--r);border-color:var(--r);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px 48px;align-items:center}
+.hero .txt{display:grid;gap:18px}.hero .txt>p{font-size:18px;max-width:42ch}
+.stage svg{width:100%;height:auto;display:block}
+.tag{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 20px;border-top:3px solid var(--k);padding-top:12px;margin-bottom:14px}
+.tag .price{font-size:40px}.tag p{max-width:50ch}
+.doors{display:grid;grid-template-columns:1fr 1fr}
+.door{padding:clamp(24px,4vw,44px) max(5vw,16px);text-decoration:none;display:grid;gap:6px;align-content:start}.door:hover h2{text-decoration:underline;text-decoration-thickness:3px}
+.door svg{width:min(100%,380px);height:auto;margin-top:8px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:24px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.col{border:0;border-radius:8px;padding:16px 16px 10px;text-align:left;display:flex;flex-direction:column;gap:4px;color:var(--k);font-weight:500}
+.ph{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px}.pic.has{padding:0}li .pic:not(.has){aspect-ratio:16/9;display:grid;align-items:end}.col .ph{margin-top:auto}.cred{font-size:13px;margin-top:6px}.cred a,footer a{color:inherit}
+.col svg{width:100%;height:auto;margin-top:auto}.col:hover h3{text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:28px 20px}
+.card{display:flex;flex-direction:column;gap:6px}
+.pic{border-radius:8px;padding:18px 14px 6px;display:block}.pic svg{width:100%;height:auto;display:block}
+.card .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.price{font-size:26px;white-space:nowrap}
+.mute{color:var(--mute)}.sm{font-size:14.5px}
+.why{display:flex;flex-wrap:wrap;gap:4px 6px}.why li{font-size:14px;font-weight:600;background:var(--soft);border-radius:4px;padding:2px 8px}
+.card .btn{margin-top:auto;align-self:start}
+.lots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}
+.lot{background:#fff;color:var(--k);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:8px}.lot svg{width:100%;height:auto}
+.lot .btn{margin-top:auto}.lot .btn:focus-visible{outline-color:var(--b)}
+.time{font:800 34px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--r);font-variant-numeric:tabular-nums}
+.bar{height:8px;background:#e5e3da;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--r)}
+.browse{display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px 40px;align-items:start}
+.f{display:grid;gap:22px}fieldset{border:0;margin:0;padding:0}legend,.lab{font-weight:700;padding:0;margin-bottom:8px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--mute);border-radius:6px;background:none;padding:8px 12px;font-size:15px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.want .chip[aria-pressed=true]{background:var(--y);color:var(--k);border-color:var(--y)}
+input[type=range]{width:100%;height:44px;accent-color:var(--link);margin:0;cursor:pointer}
+.y input[type=range]{accent-color:var(--k)}
+select{border:1.5px solid var(--mute);border-radius:6px;background:var(--bg);padding:0 10px;font-size:16px}
+.empty{padding:40px 24px;background:var(--soft);border-radius:8px;display:grid;gap:14px;justify-items:start}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:18px 24px}.spec b{display:block;font:800 30px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px}.two li{padding:12px 0;border-top:1px solid var(--line)}
+.two h2{margin-bottom:14px}
+.ago{font:800 24px/1 "Barlow Condensed","Arial Narrow",sans-serif}.gone .pic,.gone .price{opacity:.4}.gone .price{text-decoration:line-through}
+.spot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px 18px;align-items:end}.spot label{font-weight:600;display:grid;gap:6px}
+.spot input,.spot select{width:100%;min-height:46px;border:2px solid var(--k);border-radius:6px;background:#fff;color:var(--k);font:16px Barlow,Arial,sans-serif;padding:0 12px}.spot .wide{grid-column:1/-1}
+progress{width:100%;height:14px;accent-color:var(--k);display:block}.vote{font-size:18px;min-height:54px;padding:12px 26px}.nope{background:#fff;color:var(--k)}.plain{border-color:transparent;padding-inline:8px}
+#stage{touch-action:pan-y}.proof{display:grid;gap:4px;font-weight:600}.field{width:100%;min-height:46px;border:2px solid var(--mute);border-radius:6px;background:var(--bg);color:var(--ink);font:16px Barlow,Arial,sans-serif;padding:0 12px}
+.code{letter-spacing:.06em;overflow-wrap:anywhere}.bars p{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;padding:4px 0}.bars i{height:14px;position:relative;background:linear-gradient(var(--mute),var(--mute)) center/2px 100% no-repeat}.bars b{position:absolute;left:50%;top:0;height:100%;background:var(--link)}.bars b.neg{left:auto;right:50%;background:var(--r)}
+.bite{background:#a81812;color:#fff}.ver{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px 28px}.pickme{font:600 14px Barlow,Arial;background:var(--y);color:var(--k);border-radius:4px;padding:2px 8px;white-space:nowrap}
+.brk li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;padding:16px 0;border-top:1px solid var(--line)}.kill{color:light-dark(#b3160f,#ff8d85)}.sco{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px 32px}.top2{display:flex;justify-content:space-between}.sco .bar{background:var(--line);margin:4px 0 6px}
+summary{cursor:pointer;font-weight:600;min-height:44px;padding:10px 0}.src li{padding:6px 0;overflow-wrap:anywhere}
+@media(max-width:900px){.going .txt>h1,.going .txt>p{display:none}.going{gap:12px}#prog .btn{margin-top:8px}}
+@media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto}nav a{flex:none}.up svg{max-height:190px}.vote{flex:1 1 42%;padding-inline:10px}.brk li{grid-template-columns:minmax(0,1fr)}.bars p{grid-template-columns:118px minmax(0,1fr)}}
+footer{padding:28px max(5vw,16px);background:var(--k);color:#fff}
+.pop{transition:transform .25s;transform:translateY(20px)}
+:hover>svg .pop,svg:hover .pop,.up .pop{transform:none}
+@media(prefers-reduced-motion:reduce){.pop{transition:none}}
+@media(max-width:900px){.browse{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:1fr 1fr}.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.doors,.two{grid-template-columns:minmax(0,1fr)}.cols{gap:10px}.col{padding:12px}.col h3{font-size:20px}nav{gap:0 16px;width:100%}nav a{font-size:15px}}
+.ex{display:inline-block;justify-self:start;align-self:start;font:600 13px/1.3 Barlow,Arial;background:#141412;color:#fff;border-radius:4px;padding:3px 8px}li .pic:not(.has){position:relative}.pic .ex{position:absolute;top:10px;left:10px}.lot .ex{margin-bottom:8px}.demo{background:#0b3fa8;color:#fff;padding:12px max(5vw,16px)}.demo p{margin:0}
+</style></head><body>
+<header><div class="in"><a class="logo" href="#home" aria-label="Schuurvondst, home"><i>NL</i><b>Schuurvondst</b></a>
+<nav aria-label="Main"><a href="#home">Swipe</a><a href="#taste">Your taste</a><a href="#cars">All cars</a><a href="#browse">For sale</a><a href="#fresh">Just posted</a><a href="#saved">Saved <span id="n"></span></a></nav></div></header>
+<main id="app"></main>
+<footer><div class="in"><p><b>This is a prototype.</b> Every ad, seller and scrapyard here is made up. The car guides are real research with sources, but not everything has been double-checked. Scores are opinion. <a href="#credits">Photo credits</a></p></div></footer>
+<script src="/shitbox/cars.js"></script>
+<script>{
+// ---------- drawings: every car faces left on a 400x142 canvas ----------
+const S={
+road:{b:'M30 106Q28 84 52 76Q100 62 152 62L262 63Q330 62 360 74Q372 84 370 106L362 116H40Z',g:['M150 63L184 33L190 34L174 63Z'],w:[88,308],l:[42,84],t:[362,82],d:[166,246],open:1},
+mid:{b:'M28 106Q28 86 54 77Q100 64 142 62Q178 33 216 31Q262 30 292 58L356 64Q372 72 370 106L362 116H40Z',g:['M156 62Q184 40 210 38V62Z','M217 38Q254 37 274 62H217Z'],w:[86,306],l:[42,86],t:[362,78],d:[150,250],vent:1},
+coupe:{b:'M28 106Q26 84 52 76Q96 64 140 62Q180 32 226 30Q286 30 330 60L364 66Q376 78 372 106L364 116H40Z',g:['M156 62Q188 39 222 37V62Z','M229 37Q278 37 310 62H229Z'],w:[88,312],l:[42,84],t:[364,80],d:[148,248]},
+saloon:{b:'M26 106Q24 78 40 72Q84 62 132 60L168 29Q210 22 256 28L300 58L364 62Q376 70 374 106L366 116H38Z',g:['M146 60L174 35Q194 31 212 31V60Z','M219 31Q240 31 252 35L284 60H219Z'],w:[86,310],l:[38,81],t:[366,77],d:[142,215]},
+estate:{b:'M24 106Q22 76 36 70Q80 61 128 59L162 27Q250 19 346 27L372 62Q380 72 376 106L368 116H36Z',g:['M142 59L168 34Q186 31 204 30V59Z','M211 30Q240 29 268 30V59H211Z','M275 30Q310 30 338 33L354 59H275Z'],w:[84,308],l:[36,80],t:[370,72],d:[138,207,272]},
+hatch:{b:'M74 106Q72 78 88 70Q112 60 132 54Q164 22 200 18Q270 14 300 26L326 62Q334 76 332 106L324 116H84Z',g:['M142 57Q172 28 204 25V58Z','M211 25Q262 21 290 30L306 58H211Z'],w:[122,290],l:[88,80],t:[324,74],d:[140,236]},
+ka:{b:'M72 106Q70 76 96 68Q128 60 148 54Q182 22 224 20Q280 20 312 52Q334 72 332 106L324 116H82Z',g:['M160 56Q186 30 218 27V58Z','M225 27Q270 27 296 58H225Z'],w:[120,290],l:[88,80],t:[324,76],d:[154,240],clad:1},
+multi:{b:'M58 106Q56 78 74 70Q100 63 118 62Q122 50 138 48L172 14Q260 6 332 16L346 60Q354 80 350 106L342 116H68Z',g:['M150 54L180 21Q200 17 226 16V56H150Z','M233 16Q250 15 276 16V56H233Z','M283 16Q300 16 322 20L332 56H283Z'],w:[110,302],l:[74,84],t:[342,74],d:[146,229,279],l2:[130,55]},
+avan:{b:'M24 106Q24 74 52 66Q100 52 128 44Q168 16 206 12Q280 8 316 20L322 54L366 60Q380 74 376 106L368 116H36Z',g:['M146 50Q176 24 208 19Q270 15 304 25L308 54L150 58Z'],w:[92,306],l:[42,78],t:[366,70],d:[146,268]},
+jeep:{b:'M70 106V64L136 56L160 18H322L330 60V106L324 112H76Z',g:['M150 55L168 26H214V55Z','M222 26H312L317 55H222Z'],w:[118,284],l:[78,76],t:[324,88],d:[146,218],spare:1},
+wedge:{b:'M24 106Q24 90 44 82Q92 66 138 61L178 30Q240 22 300 30L360 62Q374 72 372 106L364 116H38Z',g:['M152 61L183 36Q200 32 216 31V61Z','M223 31Q264 29 294 36L336 61H223Z'],w:[86,302],l:[36,92],t:[364,76],d:[148,242]},
+tt:{b:'M34 106Q32 76 70 68Q110 60 140 58Q176 26 218 25Q276 28 316 58Q366 64 368 106L360 116H44Z',g:['M156 58Q184 34 214 32V58Z','M221 32Q266 34 298 58H221Z'],w:[92,308],l:[52,84],t:[354,80],d:[148,246]}};
+let uid=0;
+const draw=(c,o={})=>{const s=S[c.s],u='c'+uid++,col=o.c||c.c,r=c.s=='jeep'?27:23,[a,z]=s.w,beat=o.beat,
+wheel=x=>`<circle cx="${x}" cy="113" r="${r}" fill="#1b1b1a"/><circle cx="${x}" cy="113" r="${r-9}" fill="${beat?'#77756e':'#d4d5d3'}"/>`+(beat?`<circle cx="${x}" cy="113" r="5" fill="#33322e"/>`:[0,72,144,216,288].map(d=>`<path d="M${x-2.5} 113V${113-r+10}H${x+2.5}V113Z" fill="#6e7072" transform="rotate(${d} ${x} 113)"/>`).join(''));
+return `<svg viewBox="16 0 370 142" role="img" aria-label="Drawing of a ${c.n}"><clipPath id="${u}"><path d="${s.b}"/></clipPath>
+<ellipse cx="202" cy="136" rx="${(z-a)*.78}" ry="5" fill="#000" opacity=".22"/>
+${s.open?'<path d="M204 66Q202 43 213 43Q224 43 225 66ZM234 66Q232 43 243 43Q254 43 255 66Z" fill="#292825"/>':''}
+${c.pop?`<g class="pop"><path d="M${s.l[0]+18} 88V62L${s.l[0]+44} 59V88Z" fill="${col}"/><rect x="${s.l[0]+15}" y="62" width="6" height="12" rx="2" fill="#fffbe0"/></g>`:''}
+<path d="${s.b}" fill="${col}"/>
+<g clip-path="url(#${u})">${beat?`<path d="M${s.d[0]} 62H${s.d[1]}V120H${s.d[0]+4}Z" fill="${o.door||'#8d8f8c'}"/>`:''}
+<path d="M0 92Q200 84 400 92V130H0Z" fill="#000" opacity=".2"/><path d="M0 70Q200 62 400 70V73Q200 65 0 73Z" fill="#fff" opacity=".4"/>
+${s.clad?'<path d="M60 96H146V122H60ZM262 96H345V122H262Z" fill="#454642"/>':''}
+${beat?`<path d="M${a+20} 90q16-6 22 6t14 8-8 14h-36zM${z-44} 100q8-14 22-14t28 8 6 26h-60z" fill="#8a4316"/><path d="M${z-30} 90q10-5 18 2t-6 8z" fill="#5e2a0c"/>`:''}
+<circle cx="${a}" cy="113" r="${r+6}" fill="#11110f"/><circle cx="${z}" cy="113" r="${r+6}" fill="#11110f"/></g>
+${s.g.map(p=>`<path d="${p}" fill="${s.open?'#9fc3cf':'#24333a'}"/>`).join('')}
+${s.open?'':`<path d="${s.g[0]}" fill="#fff" opacity=".16"/>`}
+${s.d.map(x=>`<path d="M${x} 66V108" stroke="#000" stroke-opacity=".35" stroke-width="1.6"/>`).join('')}
+<path d="M${s.d[1]-20} 74h12" stroke="#000" stroke-opacity=".55" stroke-width="3"/>
+${s.vent?'<path d="M262 72l14 0-6 20h-8z" fill="#161614"/>':''}
+${c.pop?`<rect x="${s.l[0]-6}" y="${s.l[1]+8}" width="14" height="5" rx="2" fill="#ff9d2e"/>`:`<ellipse cx="${s.l[0]+4}" cy="${s.l[1]}" rx="9" ry="6" fill="#fffbe0" stroke="#000" stroke-opacity=".3"/>`}
+${s.l2?`<circle cx="${s.l2[0]}" cy="${s.l2[1]}" r="4.5" fill="#fffbe0" stroke="#000" stroke-opacity=".4"/>`:''}
+<rect x="${s.t[0]-6}" y="${s.t[1]-6}" width="9" height="13" rx="2" fill="#c81e17"/>
+${s.spare?'<rect x="329" y="58" width="13" height="42" rx="5" fill="#1b1b1a"/>':''}${wheel(a)}${wheel(z)}</svg>`};
+// ---------- catalogue comes from cars.js; v and w follow the order of XL, 0-5 ----------
+const T=['Head-turner','Fun in corners','Drift potential','Lightweight','Properly weird','Sleeper','Easy to fix','Comfy'];
+const XL=['Gets stared at','Fun in corners','Drift potential','Lightweight','Properly weird','Sleeper','Easy to fix','Comfy','Pretty','Bites in corners','Bites your wallet','Cheap to run','Rare'];
+const C=window.CARS;C.forEach(c=>c.rare=c.v[12]>=4);
+const by=Object.fromEntries(C.map(c=>[c.id,c]));
+// car, price, year, thousand km, place, country, condition, seller text, colour
+const L=[
+['mgf',2450,1999,142,'Eindhoven','NL','Drives','Head gasket done, invoice included. Roof mostly stays dry.'],
+['mul',750,2002,231,'Zwolle','NL','Drives','Wife says it goes or I go. Six seats, all used.'],
+['mr2',7900,1992,168,'Venlo','NL','Drives','T-bar roof, no body kit, no turbo badge. Honest car.'],
+['ava',5250,2002,189,'Antwerp','BE','Drives','People will ask you questions at petrol stations.'],
+['ka',350,2003,164,'Tilburg','NL','Needs work','More filler than Ford. Drives great though.'],
+['850',4950,1996,287,'Groningen','NL','Drives','Tow bar, turbo, dog hair. Pulls like a train.'],
+['twi',600,1998,176,'Utrecht','NL','Drives','Purple. That is the listing.'],
+['480',2200,1993,154,'Maastricht','NL','Needs work','Left headlight has its own opinions.'],
+['mx5',4600,1991,201,'Breda','NL','Drives','Small rust, big smile. Hardtop negotiable.'],
+['e36',5400,1997,248,'Dortmund','DE','Drives','Never drifted, only once or twice.'],
+['is2',1450,2001,263,'Rotterdam','NL','Needs work','Welded diff, one matching wheel, inspection due.'],
+['fco',8200,1998,133,'Cologne','DE','Drives','Belt done last year. Yellow, as intended.'],
+['cor',250,1997,214,'Almere','NL','Project','Starts when it feels like it. Radio works.'],
+['bar',4300,1999,121,'Ghent','BE','Drives','Summer car, garage kept, orange.'],
+['rx8',1300,2005,118,'Arnhem','NL','Project','Low compression. Beautiful garden ornament.'],
+['box',8900,1999,174,'Düsseldorf','DE','Drives','Full history in a very thick folder.'],
+['gtv',2900,1998,159,'Haarlem','NL','Drives','Electrics are a journey, not a destination.'],
+['95',1900,2004,312,'Leeuwarden','NL','Drives','312,000 km and still angry.'],
+['cel',2350,2001,187,'Nijmegen','NL','Drives','Uses a little oil. So do I.'],
+['z3',5200,1998,146,'Liège','BE','Drives','Seat rocks, engine rocks.'],
+['jim',4750,2004,158,'Enschede','NL','Drives','Roof tent marks, forest scratches, zero regrets.'],
+['350z',9800,2004,139,'Essen','DE','Drives','Standard exhaust. Yes, really.'],
+['pre',3400,1994,198,'Den Bosch','NL','Drives','One of the few left without a wing on it.'],
+['slk',2700,1998,166,'The Hague','NL','Drives','Roof works. I show it to everyone.'],
+['mr2r',4900,2002,133,'Apeldoorn','NL','Drives','Bring a small bag. Very small.'],
+['tt',2650,2000,221,'Hasselt','BE','Drives','Pixels missing, looks still there.'],
+['mul',400,1999,268,'Lelystad','NL','Not stated','Must be gone this week. Do not ask why.'],
+['mgf',900,1997,171,'Bruges','BE','Project','Sits low on one side. Call it stance.'],
+['twi',450,2001,203,'Deventer','NL','Needs work','Fails inspection on rust, passes on charm.'],
+['mr2r',2800,2000,192,'Aachen','DE','Needs work','Engine drinks oil, chassis is mint.'],
+['850',850,1994,398,'Assen','NL','Needs work','Two kilometres short of nearly 400,000.'],
+['e36',1500,1996,276,'Heerlen','NL','Project','No interior. Previous owner had a plan.']
+].map((l,i)=>({i,car:by[l[0]],pr:l[1],yr:l[2],km:l[3],pl:l[4],co:l[5],cd:l[6],tx:l[7]}));
+const LOTS=[
+{id:'a',car:'ka',pr:195,h:12,yr:2001,km:189,yard:'Owner in Tilburg',tx:'Drives onto the trailer by itself. Rust everywhere, engine sweet.',door:'#e5d9b8'},
+{id:'b',car:'480',pr:375,h:17,yr:1991,km:222,yard:'Owner in Roermond',tx:'Complete, no key for the boot. Both pop-ups still work.',door:'#9a9d99'},
+{id:'c',car:'cor',pr:150,h:21,yr:1996,km:241,yard:'Owner in Zaandam',tx:'Runs. Smells of dog. Four good winter tyres are worth more than the car.',door:'#c0362b'}];
+const COL=[
+['Budget mid-engine','Supercar layout, supermarket money','mr2r','#a9dcc3',c=>c.en=='Mid'&&c.pr[0]<=8000],
+['Pop-up headlights','The real ones. They wink.','mx5','#ffd9cf',c=>c.pop],
+['Drift wannabe','Rear drive and bad ideas. Track only.','e36','#d9c9ee',c=>c.v[2]>=4],
+['Weird but cool','Someone signed off on this','mul','#b9e4e6',c=>c.v[4]>=4],
+['Backroad warriors','Light, tough and up for it','peugeot-106','#cfe3a8',c=>c.back],
+['Sleepers','Boring outside, rude inside','850','#d6d3c8',c=>c.v[5]>=4],
+['Shitbox royalty','Can be found for under a grand','ka','#f3b9a7',c=>c.pr[0]<1000],
+['Rolling sofas','For long, lazy motorways','mercedes-w124','#ffe59a',c=>c.v[7]>=4],
+['Bites in corners','Lift off mid-bend and find out','lotus-elise-s1','#ffc1bd',c=>c.v[9]>=4],
+['Money pits','Cheap to buy. That was the trap.','box','#cbd6e4',c=>c.v[10]>=4],
+['Everybody stares','For better or much worse','nissan-figaro','#e6d3f5',c=>c.v[0]>=5],
+['Cup holder approved','Confirmed places to put a coffee','volkswagen-golf-mk4','#e8dcc6',c=>c.cup[0]=='yes']];
+// ---------- just posted: [listing, minutes ago] and finds people spotted elsewhere ----------
+const T0=Date.now(),NEW=[[12,3],[26,11],[4,26],[28,48],[10,95],[17,170],[22,310]];
+const SPOT=[{id:'s1',car:'twi',pr:300,pl:'Hoorn',tx:'One photo, taken at night, half of it is a shed. Promising.',m:7,src:'a Facebook group'},
+{id:'s2',car:'slk',pr:950,pl:'Oss',tx:'“Roof stuck open, hence price.” It is raining tomorrow.',m:34,src:'Facebook Marketplace'},
+{id:'s3',car:'850',pr:700,pl:'Emmen',tx:'Seller spelled Volvo wrong, so nobody else has found it.',m:62,src:'a Facebook group'},
+{id:'s4',car:'e36',pr:1100,pl:'Genk',tx:'Went in under an hour. Told you.',m:140,src:'Facebook Marketplace',gone:1}];
+// ---------- state ----------
+const ST=[500,1000,1500,2500,4000,6000,10000,0],blank=()=>({m:'',b:7,dr:'',en:'',co:'',cd:'',pop:0,w:[],so:'fit'});
+let f=blank(),saved=[],lots=[],mine=[],gone=['s4'],dr={},ff='',msg='',votes={},ord=[],cur='',skip=[],pal='',cc=-1,cq='';
+try{const d=JSON.parse(localStorage.schuur||'{}');f={...f,...d.f};saved=d.saved||[];lots=d.lots||[];mine=d.mine||[];gone=d.gone||gone;dr=d.dr||{};votes=d.votes||{};ord=d.ord||[];cur=d.cur||'';skip=d.skip||[];pal=d.pal||''}catch(e){}
+const keep=()=>{try{localStorage.schuur=JSON.stringify({f,saved,lots,mine,gone,dr,votes,ord,cur,skip,pal})}catch(e){}document.getElementById('n').textContent=saved.length+lots.length?`(${saved.length+lots.length})`:''};
+const $=s=>document.querySelector(s),app=$('#app'),eur=n=>'€'+n.toLocaleString('en'),bl=b=>ST[b]?'Up to '+eur(ST[b]):'Any price';
+const TINT=['#dfe6d5','#f6ddb0','#cfe0ea','#ecd3cf','#ddd6ea','#d9d9d2'];
+const beat=l=>l.pr<=1500;
+const why=l=>{const c=l.car,o=[];if(f.w.length)f.w.forEach(i=>c.v[i]>=4&&o.push(T[i]));if(c.en=='Mid')o.push('Mid-engine');if(c.dr!='FWD')o.push(c.pt?'4x4':c.dr);if(c.pop)o.push('Pop-ups');if(c.kg&&c.kg<=1060&&!o.includes(T[3]))o.push('About '+c.kg.toLocaleString('en')+' kg');c.v.forEach((v,i)=>i<8&&v==5&&i!=3&&!o.includes(T[i])&&o.push(T[i]));return o.slice(0,4)};
+// the ads are invented: say so on every one of them
+const EX='<span class="ex">Example, not a real ad</span>',DEMO='<section class="demo"><div class="in"><p><b>Nothing here is really for sale.</b> These ads are made up to show how the shop could work.</p></div></section>';
+const card=l=>`<li class="card"><a class="pic" href="#car-${l.car.id}" style="background:${TINT[l.i%6]}">${draw(l.car,{beat:beat(l)})}${EX}</a>
+<div class="top"><h3><a href="#car-${l.car.id}" style="text-decoration:none">${l.car.n}</a></h3><span class="price">${eur(l.pr)}</span></div>
+<p>“${l.tx}”</p><p class="mute sm">${l.yr}, ${l.km},000 km, ${l.pl} (${l.co}). Condition: ${l.cd.toLowerCase()}</p>
+<ul class="why" aria-label="Why it matches">${why(l).map(x=>`<li>${x}</li>`).join('')}</ul>${sv(l)}</li>`;
+const sv=l=>`<button class="btn ${saved.includes(l.i)?'on':''}" data-save="${l.i}" aria-pressed="${saved.includes(l.i)}">${saved.includes(l.i)?'Saved':'I’d have it'}</button>`;
+const left=x=>{const n=new Date,e=new Date(n);e.setHours(x.h,0,0,0);if(e<=n)e.setDate(e.getDate()+1);return Math.max(0,e-n)};
+const clock=ms=>{const s=ms/1e3|0;return [s/3600|0,(s/60|0)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':')};
+const lot=x=>`<li class="lot">${EX}${draw(by[x.car],{beat:1,door:x.door})}<p><span class="time" data-t="${x.id}">${clock(left(x))}</span> until it goes to the yard</p><div class="bar"><i data-b="${x.id}" style="width:${left(x)/864e3}%"></i></div>
+<div class="row" style="justify-content:space-between"><h3>${by[x.car].n}</h3><span class="price">${eur(x.pr)}</span></div><p>${x.tx}</p><p class="sm" style="color:#5b5a54">${x.yr}, ${x.km},000 km. ${x.yard}</p>
+<button class="btn ${lots.includes(x.id)?'on':'full'}" data-lot="${x.id}" aria-pressed="${lots.includes(x.id)}">${lots.includes(x.id)?'You want to save this one':'Save it from the crusher'}</button></li>`;
+const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const ago=m=>m<1?'Just now':m<60?`${m} min ago`:`${m/60|0} hr${m>=120?'s':''} ago`;
+const feed=()=>{const el=(Date.now()-T0)/6e4|0;return [...NEW.map(([i,m])=>({l:L[i],m:m+el})),...SPOT.map(x=>({...x,m:x.m+el})),...mine.map(x=>({...x,m:Math.max(0,(Date.now()-x.at)/6e4|0)}))].filter(x=>ff=='own'?x.l:ff=='spot'?!x.l:ff=='cheap'?(x.l||x).pr<=500:1).sort((a,b)=>a.m-b.m)};
+const fcard=x=>{if(x.l)return card(x.l).replace('<li class="card">',`<li class="card"><p><span class="ago">${ago(x.m)}</span> <span class="mute">posted here by the owner</span></p>`);const c=by[x.car]||{id:'',n:esc(x.name||'Mystery car'),s:'hatch',c:'#7f8f8a'},g=gone.includes(x.id);
+return `<li class="card ${g?'gone':''}"><p><span class="ago">${ago(x.m)}</span> <span class="mute">spotted in ${esc(x.src)}</span></p><a class="pic" href="#${c.id?'car-'+c.id:'fresh'}" style="background:#dcd9cd">${draw(c,{beat:x.pr<=1500})}${x.at?'':EX}</a>
+<div class="top"><h3>${c.n}</h3><span class="price">${eur(+x.pr||0)}</span></div><p>${esc(x.tx)}</p><p class="mute sm">${esc(x.pl)}. Our drawing, not the seller’s photo.</p>
+<div class="row" style="margin-top:auto">${g?'':x.url?`<a class="btn" href="${esc(x.url)}" rel="noopener nofollow">Go to the ad</a>`:''}<button class="btn" data-gone="${x.id}" aria-pressed="${g}">${g?'Gone. Still there? Undo':'It’s gone'}</button></div></li>`};
+const flist=()=>{const a=feed();return a.length?a.map(fcard).join(''):'<li class="empty"><h3>Nothing yet</h3><p>Go and spot something.</p></li>'};
+const fresh=()=>DEMO+`<section class="band"><div class="in"><div class="head"><div><h1>Fresh out of someone’s driveway</h1><p style="margin-top:8px;max-width:62ch">Newest first. The good shitboxes go fast.</p></div><a class="btn" href="#fresh" data-jump>Share a find</a></div>
+<div class="chips" style="margin-bottom:28px">${[['','Everything'],['cheap','Up to €500'],['own','Posted here'],['spot','Spotted elsewhere']].map(([v,t])=>`<button class="chip" data-ff="${v}" aria-pressed="${ff==v}">${t}</button>`).join('')}</div><ul class="grid" id="feed">${flist()}</ul></div></section>
+<section class="band y" id="share"><div class="in"><div class="head"><div><h2>Seen something stupid in a Facebook group?</h2><p style="margin-top:8px;max-width:62ch">Drop the link. We show the car, the price and your comment, and send people to the original ad.</p></div></div>
+<form class="spot" id="spot"><label for="s-url">Link to the ad<input id="s-url" type="url" required placeholder="https://" value="${esc(dr['s-url']||'')}"></label>
+<label for="s-car">What is it?<input id="s-car" list="s-cars" maxlength="40" required value="${esc(dr['s-car']||'')}"></label><datalist id="s-cars">${C.map(c=>`<option value="${c.n}">`).join('')}</datalist>
+<label for="s-pr">Price in euros<input id="s-pr" type="number" min="1" max="100000" required value="${esc(dr['s-pr']||'')}"></label>
+<label for="s-pl">Place<input id="s-pl" maxlength="40" required value="${esc(dr['s-pl']||'')}"></label>
+<label class="wide" for="s-tx">Why should anyone look at this?<input id="s-tx" maxlength="140" required value="${esc(dr['s-tx']||'')}"></label>
+<div class="wide row"><button class="btn full">Share it</button><p role="status" id="s-msg">${msg}</p></div></form><p class="sm" style="margin-top:14px">In this prototype, your find only shows up in your own browser.</p></div></section>`;
+// ---------- views ----------
+// ---------- taste: each car becomes numbers, votes become a direction ----------
+const DONE=12,NX=13,num=c=>[...c.v,...[c.dr=='RWD',c.en!='Front',c.pop,c.open,c.y0<1993,c.from=='Japan',c.from=='Italy',c.from=='France',c.from=='Germany'].map(Number)];
+const AV=num(C[0]).map((_,k)=>{const a=C.map(c=>num(c)[k]).filter(x=>x!=null),m=a.reduce((s,x)=>s+x,0)/a.length;return [m,Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/a.length)||1]});
+const Z=Object.fromEntries(C.map(c=>[c.id,num(c).map((x,k)=>x==null?0:(x-AV[k][0])/AV[k][1]*(k<NX?1:.6))]));
+const did=()=>ord.filter(i=>by[i]&&votes[i]),yes=()=>did().filter(i=>votes[i]>0),no=()=>did().filter(i=>votes[i]<0);
+const taste=()=>{const y=yes(),n=no();return AV.map((_,k)=>y.reduce((s,i)=>s+Z[i][k],0)/(y.length+2)-n.reduce((s,i)=>s+Z[i][k],0)/(n.length+2))};
+// divide by how extreme a car is, so one that scores high on everything can't win every time
+const fit=(c,t)=>Z[c.id].reduce((s,z,k)=>s+z*t[k],0)/Math.hypot(...Z[c.id]),dist=(a,b)=>Z[a].reduce((s,z,k)=>s+(z-Z[b][k])**2,0),any=a=>a[Math.random()*a.length|0];
+// cars with a photo first: a photo next to a drawing is not a fair choice
+const pick=()=>{const seen=[...did(),...skip],rest=C.filter(c=>!seen.includes(c.id)),ph=rest.filter(c=>c.ph),left=ph.length?ph:rest;if(!left.length)return '';if(!seen.length)return any(left).id;
+if(did().length<6)return any(left.map(c=>[c.id,Math.min(...seen.filter(i=>by[i]).map(i=>dist(c.id,i)))]).sort((a,b)=>b[1]-a[1]).slice(0,5))[0];
+if(did().length%3==2)return any(left).id;const t=taste();return any(left.sort((a,b)=>fit(b,t)-fit(a,t)).slice(0,4)).id};
+const TY=[
+['Rust Romantic','You see a hole in the floor and think “ventilation”.',{6:1,11:1,8:-.6,3:.5,7:-.5}],
+['Sideways Specialist','You look at the road through the side window.',{2:1.6,9:.4}],
+['Corner Goblin','Straight roads are just the boring bit between bends.',{1:1.3,3:.9,7:-.5}],
+['Certified Weirdo','If nobody asks what it is, you don’t want it.',{4:1.2,0:.6,12:.6}],
+['Undercover Menace','It looks like your dentist’s car. It is not your dentist’s car.',{5:1.6,0:-.5,8:-.2}],
+['Sofa Captain','You don’t drive, you recline in a direction.',{7:1.4,1:-.7,3:-.6}],
+['Shitbox Saint','You believe every €600 car deserves a loving home.',{11:1.2,3:.8,10:-.8,8:-.4}],
+['Beautiful Disaster','It’s gorgeous, it’s broken, and you’d do it again.',{8:1.1,10:1,11:-.8}],
+['Suspiciously Sensible','You came to a site full of bad ideas and picked the good ones.',{6:.9,10:-1,9:-.7,4:-.8}],
+['Insurance Nightmare','Your favourite feature is the bit that might kill you.',{9:1.5,1:.7,10:.3}],
+['Backroad Menace','You don’t know where the road goes. You know how fast.',{3:1,1:1,6:.7,11:.6,7:-.4}],
+['Main Character','You need a parking spot with an audience.',{0:1.2,8:1}]];
+// real photo if there is one, otherwise the drawing
+const pic=(c,big)=>c.ph?`<img class="ph" src="/shitbox/photos/${c.ph[4]}.jpg" alt="${c.n}" width="960" height="540"${big?'':' loading="lazy"'}>`:draw(c);
+const cred=c=>c.ph?`<a href="${c.ph[2]}" rel="noopener">Photo</a>: ${c.ph[0]}, ${c.ph[3]?`<a href="${c.ph[3]}" rel="noopener">${c.ph[1]}</a>`:c.ph[1]}, edited to fit`:'';
+const cos=(a,b)=>{const d=Math.hypot(...a)*Math.hypot(...b);return d?a.reduce((s,x,i)=>s+x*b[i],0)/d:0};
+const kind=t=>TY.map(x=>[x,cos(t.slice(0,NX),AV.slice(0,NX).map((_,k)=>x[2][k]||0))]).sort((a,b)=>b[1]-a[1])[0][0];
+const an=x=>(/^[AEIOU]/.test(x)?'an ':'a ');
+const code=t=>t.slice(0,NX).map(x=>String.fromCharCode(74+Math.max(-9,Math.min(9,Math.round(x*6))))).join(''),decode=s=>[...s].map(c=>c.charCodeAt(0)-74);
+const NM=['cars people stare at','cars that are fun in corners','drift cars','light cars','weird cars','sleepers','easy fixes','comfy cars','pretty cars','cars that bite in corners','cars that bite your wallet','cars that are cheap to run','rare cars'];
+const proof=t=>t.slice(0,NX).map((x,k)=>{const a=did().filter(i=>by[i].v[k]>=4),y=a.filter(i=>votes[i]>0).length;return {k,x,n:a.length,y}}).filter(p=>p.n>1&&(p.x>.2&&p.y/p.n>.5||p.x<-.2&&p.y/p.n<.5)).sort((a,b)=>Math.abs(b.x)-Math.abs(a.x)).slice(0,4).map(p=>p.x>0?`You said yes to ${p.y} of ${p.n} ${NM[p.k]}.`:`You said no to ${p.n-p.y} of ${p.n} ${NM[p.k]}.`);
+const reason=(c,t)=>c.v.map((v,k)=>[k,v>=4?t[k]:-9]).filter(x=>x[1]>.1).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>XL[x[0]]);
+const facts=c=>`${c.y}${c.hp?`, ${c.hp} hp`:''}${c.kg?`, ${c.kg.toLocaleString('en')} kg`:''}, ${c.pt?'part-time 4x4':{RWD:'rear-wheel drive',FWD:'front-wheel drive',AWD:'four-wheel drive'}[c.dr]}`;
+const quiz=()=>{if(!by[cur]||votes[cur]||skip.includes(cur)){cur=pick();keep()}const c=by[cur],n=did().length;
+if(!c)return `<h2>You’ve judged every single car</h2><p style="margin:12px 0 18px">That is either dedication or a cry for help.</p><a class="btn full" href="#taste">See your taste</a>`;
+return `<div class="up">${pic(c,1)}</div>${c.ph?`<p class="cred">${cred(c)}</p>`:''}<div class="tag"><div><h2>${c.n}</h2><p>${c.p}</p><p class="sm">${facts(c)}</p></div></div>
+<div class="row"><button class="btn vote nope" data-v="-1">God no</button><button class="btn vote full" data-v="1">I’d have it</button><button class="btn plain" data-skip>Don’t know it</button>${ord.length?'<button class="btn plain" data-undo>Undo</button>':''}</div>`};
+const prog=()=>{const n=did().length;return n<DONE?`<label class="lab" for="pg">${n?`${n} of ${DONE} judged`:'12 cars and we know what’s wrong with you'}</label><progress id="pg" max="${DONE}" value="${n}"></progress>`:`<p><b>${n} cars judged.</b> Right now you’re ${an(kind(taste())[0])}<b>${kind(taste())[0]}</b>.</p><a class="btn full" href="#taste">See your taste</a>`};
+const colls=()=>`<div class="cols">${COL.map((c,i)=>`<button class="col" data-col="${i}" aria-pressed="${cc==i}" style="background:${c[3]}"><h3>${c[0]}</h3><span>${c[1]}</span>${pic(by[c[2]])}</button>`).join('')}</div>`;
+const home=()=>`<section class="band y"><div class="in hero ${ord.length?'going':''}"><div class="txt"><h1>What’s your type?</h1><p>Say yes or no to some cars. We’ll work out your taste, then find you things you didn’t know you wanted.</p><div id="prog">${prog()}</div></div><div class="stage" id="stage" aria-live="polite">${quiz()}</div></div></section>
+<section class="band"><div class="in"><div class="head"><h2>What kind of mistake are you making?</h2><a href="#cars">All ${C.length} cars</a></div>${colls()}</div></section>
+${scrap(1)}
+<section class="band"><div class="in"><div class="head"><h2>Just posted</h2><a href="#fresh">See the newest</a></div><ul class="grid">${feed().slice(0,4).map(fcard).join('')}</ul></div></section>`;
+const mini=(c,t,x='')=>`<li class="card"><a class="pic ${c.ph?'has':''}" href="#car-${c.id}" style="background:${TINT[c.n.length%6]}">${pic(c)}</a><h3><a href="#car-${c.id}" style="text-decoration:none">${c.n}</a></h3><p>${c.p}</p><p class="mute sm">${facts(c)}</p>${t?`<ul class="why" aria-label="Why it fits">${reason(c,t).map(r=>`<li>${r}</li>`).join('')}</ul>`:''}${x}</li>`;
+const tasteV=()=>{const n=did().length;if(n<DONE)return `<section class="band"><div class="in"><div class="empty"><h1>We don’t know you yet</h1><p>${n?`${DONE-n} more cars and you get your taste.`:`Judge ${DONE} cars and you get your taste.`}</p><a class="btn" href="#home">Start swiping</a></div></div></section>`;
+const t=taste(),K=kind(t),best=C.filter(c=>!(votes[c.id]<0)).sort((a,b)=>fit(b,t)-fit(a,t)),top=best.slice(0,5),wild=best.slice(5).find(c=>c.rare&&!votes[c.id]),pr=proof(t),mx=Math.max(...t.slice(0,NX).map(Math.abs))||1;
+return `<section class="band y"><div class="in hero"><div class="txt"><p>Your taste, after ${n} cars</p><h1>${K[0]}</h1><p>${K[1]}</p>${pr.length?`<ul class="proof">${pr.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p>You say yes to a bit of everything, so this can still change a lot.</p>'}<div class="row"><a class="btn full" href="#home">Keep swiping</a><button class="btn" data-copy>Copy my result</button></div><p role="status" id="cp"></p></div><div class="stage up">${draw(top[0])}<div class="tag"><div><p>Your best match</p><h2><a href="#car-${top[0].id}">${top[0].n}</a></h2></div></div></div></div></section>
+<section class="band"><div class="in"><h2 style="margin-bottom:24px">Your cars</h2><ul class="grid">${top.map(c=>mini(c,t,votes[c.id]?'':'<p class="sm"><b>You haven’t judged this one yet.</b></p>')).join('')}${wild?mini(wild,t,'<p class="sm"><b>Your wildcard: a rare one that still fits you.</b></p>'):''}</ul></div></section>
+<section class="band" style="background:var(--soft)"><div class="in two"><div><h2>What you go for</h2><div class="bars">${t.slice(0,NX).map((x,k)=>[x,k]).sort((a,b)=>b[0]-a[0]).map(([x,k])=>`<p><span>${XL[k]}</span><i><b class="${x<0?'neg':''}" style="width:${Math.abs(x)/mx*50}%"></b></i></p>`).join('')}<p class="sm mute"><span>You avoid it</span><span style="text-align:right">You like it</span></p></div></div>
+<div><h2>Compare with a friend</h2><p>Your code is <b class="code">${code(t)}</b></p><label class="lab" for="pal" style="margin-top:20px">Your friend’s code</label><input id="pal" class="field" maxlength="13" autocomplete="off" spellcheck="false" value="${esc(pal)}"><div id="palr" role="status" style="margin-top:16px">${palR()}</div></div></div></section>
+<section class="band"><div class="in"><button class="btn" data-restart>Forget my taste and start again</button></div></section>`};
+const palR=()=>{if(!pal)return '<p class="mute">Swap codes and see who has worse taste.</p>';if(!/^[A-S]{13}$/.test(pal))return '<p>A code is 13 letters, like the one above.</p>';const a=decode(code(taste())),b=decode(pal),m=Math.round((cos(a,b)+1)*50),d=a.map((x,k)=>[Math.abs(x-b[k]),k,b[k]>x]).sort((x,y)=>y[0]-x[0])[0];
+return `<p class="price">${m}% the same</p><p>They’re ${an(kind(b)[0])}<b>${kind(b)[0]}</b>.${d[0]>2?` Your biggest fight: they care ${d[2]?'more':'less'} about “${XL[d[1]].toLowerCase()}”.`:''}</p>`};
+const clist=()=>{const q=cq.trim().toLowerCase(),t=did().length>=DONE&&taste();let a=C.filter(c=>(cc<0||COL[cc][4](c))&&(!q||c.n.toLowerCase().includes(q)||c.from.toLowerCase().includes(q)));a=t?a.sort((x,y)=>fit(y,t)-fit(x,t)):a.sort((x,y)=>x.n.localeCompare(y.n));
+return `<div class="head"><h2>${a.length} ${a.length==1?'car':'cars'}${cc<0?'':` in ${COL[cc][0]}`}</h2><p class="mute">${t?'Best fit for your taste first':'A to Z'}</p></div>${a.length?`<ul class="grid" id="clist">${a.map(c=>mini(c,t)).join('')}</ul>`:'<div class="empty"><h3>Never heard of it</h3><p>We may not have researched that one yet.</p></div>'}`};
+const carsV=()=>`<section class="band"><div class="in"><h1>All cars</h1><div style="max-width:420px;margin:18px 0"><label class="lab" for="cq">Search by name or country</label><input id="cq" class="field" type="search" value="${esc(cq)}"></div>
+<div class="chips" style="margin-bottom:32px"><button class="chip" data-cc="-1" aria-pressed="${cc<0}">Everything</button>${COL.map((c,i)=>`<button class="chip" data-cc="${i}" aria-pressed="${cc==i}">${c[0]}</button>`).join('')}</div><div id="cres">${clist()}</div></div></section>`;
+const scrap=s=>`<section class="band dk"><div class="in"><div class="head"><div><h2>Last chance before the crusher</h2><p style="max-width:62ch;margin-top:8px">The owner is about to scrap it and gives it one last day. If nobody wants it, the scrapyard picks it up.</p></div>${s?'<a href="#scrapyard">How it works</a>':''}</div><ul class="lots">${LOTS.map(lot).join('')}</ul></div></section>`;
+const yard=()=>DEMO+scrap(0)+`<section class="band"><div class="in two"><div><h2>For you</h2><ul><li>Tap the button before the timer ends.</li><li>Agree with the owner, then pay and collect in person.</li><li>Bring a trailer. It may not be allowed on the road.</li></ul></div><div><h2>For the owner</h2><ul><li>Enter your number plate, add photos and get a scrap offer from a local yard.</li><li>Keep the car while enthusiasts get up to 24 hours to beat that offer.</li><li>No buyer? The yard collects it at the price it offered.</li></ul></div></div></section>`;
+const chips=(k,a)=>`<div class="chips">${a.map(([v,t])=>`<button class="chip" data-k="${k}" data-v="${v}" aria-pressed="${f[k]==v}">${t}</button>`).join('')}</div>`;
+const hits=()=>{const r=L.filter(l=>(!ST[f.b]||l.pr<=ST[f.b])&&(!f.dr||l.car.dr==f.dr)&&(!f.en||l.car.en==f.en)&&(!f.co||l.co==f.co)&&(!f.cd||l.cd==f.cd)&&(!f.pop||l.car.pop)&&(f.m!='rare'||l.car.rare)&&(f.m!='shit'||beat(l)));
+const sc=l=>f.w.reduce((a,i)=>a+l.car.v[i],0);
+return r.sort((a,b)=>f.so=='low'?a.pr-b.pr:f.so=='high'?b.pr-a.pr:f.so=='km'?a.km-b.km:sc(b)-sc(a)||a.i-b.i)};
+const res=()=>{const r=hits();return `<div class="head"><h2>${r.length} ${r.length==1?'car':'cars'}</h2><label>Sort by <select id="so">${[['fit','best match'],['low','cheapest'],['high','most expensive'],['km','lowest mileage']].map(([v,t])=>`<option value="${v}" ${f.so==v?'selected':''}>${t}</option>`).join('')}</select></label></div>${r.length?`<ul class="grid" id="list">${r.map(card).join('')}</ul>`:'<div class="empty"><h3>Nothing that specific, sadly</h3><p>Raise the budget or drop one of the must-haves.</p><button class="btn" data-reset>Clear filters</button></div>'}`};
+const browse=()=>DEMO+`<section class="band"><div class="in browse"><div class="f"><h1>Browse</h1>
+<fieldset><legend>Show me</legend>${chips('m',[['','Everything'],['rare','Good stuff'],['shit','Shitboxes']])}</fieldset>
+<div><label class="lab" for="fb">Budget: <output id="fbo">${bl(f.b)}</output></label><input type="range" id="fb" min="0" max="7" value="${f.b}" aria-valuetext="${bl(f.b)}"></div>
+<fieldset class="want"><legend>I’d like it to be</legend><p class="mute sm" style="margin-bottom:8px">Best matches move to the top. Nothing gets hidden.</p><div class="chips">${T.map((t,i)=>`<button class="chip" data-w="${i}" aria-pressed="${f.w.includes(i)}">${t}</button>`).join('')}</div></fieldset>
+<fieldset><legend>Must have: driven wheels</legend>${chips('dr',[['','Any'],['RWD','Rear'],['FWD','Front'],['AWD','All']])}</fieldset>
+<fieldset><legend>Must have: engine</legend>${chips('en',[['','Any'],['Mid','Middle'],['Front','Front']])}</fieldset>
+<fieldset><legend>Must have: headlights</legend>${chips('pop',[[0,'Any'],[1,'Pop-ups']])}</fieldset>
+<fieldset><legend>Condition</legend>${chips('cd',[['','Any'],['Drives','Drives'],['Needs work','Needs work'],['Project','Project'],['Not stated','Not stated']])}</fieldset>
+<fieldset><legend>Country</legend>${chips('co',[['','Any'],['NL','Netherlands'],['BE','Belgium'],['DE','Germany']])}</fieldset>
+<button class="btn" data-reset>Clear filters</button></div><div id="res" aria-live="polite">${res()}</div></div></section>`;
+const SEV={'kills the car':'Can kill the car',expensive:'Expensive',annoying:'Annoying'},CONF={high:'several sources',medium:'one good source',low:'thin evidence'};
+const car=c=>{const ls=L.filter(l=>l.car==c),sim=C.filter(x=>x!=c).sort((a,b)=>dist(a.id,c.id)-dist(b.id,c.id)).slice(0,4),bw=c.v[10],bc=c.v[9],v=votes[c.id];
+const warn=[bw>=4&&['Bites your wallet',c.w[10]],bc>=4&&['Bites in corners',c.w[9]],(c.cup[0]=='no'||c.cup[0]=='optional')&&[c.cup[0]=='no'?'No cup holders':'Cup holders were optional',c.cup[1]]].filter(Boolean);
+return `<section class="band y"><div class="in hero"><div class="txt"><h1>${c.n}</h1><p>${c.p}</p><ul class="row" style="gap:6px 16px;font-weight:600">${c.v.map((x,i)=>x>=4&&i!=9&&i!=10?`<li>${XL[i]}</li>`:'').join('')}</ul><div class="row"><button class="btn ${v>0?'on':'full'}" data-like="${c.id}" aria-pressed="${v>0}">${v>0?'You’d have it':'I’d have it'}</button></div></div><div class="stage up">${pic(c,1)}${c.ph?`<p class="cred">${cred(c)}</p>`:''}</div></div></section>
+${warn.length?`<section class="band bite"><div class="in lots">${warn.map(w=>`<div><h2>${w[0]}</h2><p>${w[1]}</p></div>`).join('')}</div></section>`:''}
+<section class="band"><div class="in"><div class="spec"><p><b>${c.y}</b>Built</p><p><b>${c.hp?c.hp+' hp':'?'}</b>Power</p><p><b>${c.kg?c.kg.toLocaleString('en')+' kg':'?'}</b>Weight</p><p><b>${c.pt?'Rear, 4x4 on demand':{RWD:'Rear',FWD:'Front',AWD:'All four'}[c.dr]}</b>Driven wheels</p><p><b>${{Mid:'Middle',Rear:'Back'}[c.en]||'Front'}</b>Engine</p><p><b>${eur(c.pr[0])}–${c.pr[1].toLocaleString('en')}</b>Rough price guess</p></div>
+<h2 style="margin:40px 0 14px">Which one to get</h2><ul class="ver">${c.ver.map(x=>`<li><h3>${x[0]}${x[0]==c.best?' <span class="pickme">Our pick</span>':''}</h3><p>${x[3]}</p><p class="mute sm">${[x[1]&&x[1]+' hp',x[2]&&x[2].toLocaleString('en')+' kg'].filter(Boolean).join(', ')}</p></li>`).join('')}</ul>${c.avoid?`<p style="margin-top:18px"><b>Avoid:</b> ${c.avoid}</p>`:''}</div></section>
+<section class="band" style="background:var(--soft)"><div class="in"><h2 style="margin-bottom:14px">What breaks, and how to check</h2><ul class="brk">${c.x.map(x=>`<li><p class="${x[2]=='kills the car'?'kill':''}"><b>${SEV[x[2]]}</b></p><div><h3>${x[0]}</h3><p>${x[1]}</p><p class="mute sm">Based on ${x[4]?'a page we read':CONF[x[3]]}</p></div></li>`).join('')}</ul></div></section>
+<section class="band"><div class="in"><h2 style="margin-bottom:18px">How it scores</h2><ul class="sco">${c.v.map((x,i)=>`<li><p class="top2"><b>${XL[i]}</b><span>${x==null?'?':x+' / 5'}</span></p><div class="bar"><i style="width:${(x||0)*20}%;background:${i==9||i==10?'var(--r)':'var(--link)'}"></i></div><p class="sm">${c.w[i]}</p></li>`).join('')}</ul></div></section>
+<section class="band" style="background:var(--soft)"><div class="in"><h2 style="margin-bottom:20px">For sale now</h2>${ls.length?`<ul class="grid">${ls.map(card).join('')}</ul>`:'<p>No example ads for this one yet.</p>'}</div></section>
+<section class="band bl"><div class="in"><div class="head"><h2>If you like this, look at</h2></div><div class="cols">${sim.map((x,i)=>`<a class="col" style="background:${TINT[i]};text-decoration:none" href="#car-${x.id}"><h3>${x.n}</h3>${pic(x)}</a>`).join('')}</div></div></section>
+<section class="band"><div class="in"><details><summary>Where this comes from (${c.src.length} sources)</summary><ul class="src">${c.src.map(x=>`<li><a href="${x[1]}" rel="noopener">${x[0]}</a></li>`).join('')}</ul></details></div></section>`};
+const savedV=()=>{const a=saved.map(i=>L[i]).filter(Boolean),b=LOTS.filter(x=>lots.includes(x.id));return DEMO+`<section class="band"><div class="in"><div class="head"><h1>Your bad decisions</h1>${a.length||b.length?`<p class="price">${eur(a.reduce((s,l)=>s+l.pr,0)+b.reduce((s,l)=>s+l.pr,0))} in total</p>`:''}</div>${a.length||b.length?`<ul class="grid">${a.map(card).join('')}</ul>`:'<div class="empty"><h3>Suspiciously sensible</h3><p>Tap “I’d have it” on any car and it shows up here.</p><a class="btn" href="#browse">Browse cars</a></div>'}</div></section>${b.length?`<section class="band dk"><div class="in"><div class="head"><h2>Saved from the crusher</h2></div><ul class="lots">${b.map(lot).join('')}</ul></div></section>`:''}`};
+const credits=()=>`<section class="band"><div class="in"><h1>Photo credits</h1><p style="margin:14px 0 24px;max-width:60ch">All photos come from Wikimedia Commons. We cropped or extended the edges to fit one shape. The edited versions are available under the same licence as the original. The photographers don’t endorse this site.</p><ul class="src">${C.filter(c=>c.ph).map(c=>`<li><b>${c.n}</b>. ${cred(c)}</li>`).join('')}</ul></div></section>`;
+const show=top=>{const v=location.hash.slice(1)||'home',c=v.startsWith('car-')&&by[v.slice(4)];
+app.innerHTML=c?car(c):v=='browse'?browse():v=='taste'?tasteV():v=='cars'?carsV():v=='scrapyard'?yard():v=='fresh'?fresh():v=='saved'?savedV():v=='credits'?credits():home();
+document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));keep();if(top)scrollTo(0,0)};
+const refocus=s=>$(s)?.focus({preventScroll:true});
+const upd=s=>{keep();$('#res').innerHTML=res();document.querySelectorAll('.f .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w?f.w.includes(+b.dataset.w):f[b.dataset.k]==b.dataset.v))};
+const vote=n=>{if(!by[cur])return;votes[cur]=n;ord=[...ord.filter(x=>x!=cur),cur];keep();if(did().length==DONE){location.hash='taste';return}$('#stage').innerHTML=quiz();$('#prog').innerHTML=prog();refocus(n>0?'.vote.full':'.nope')};
+let tx=null;document.addEventListener('touchstart',e=>{tx=e.target.closest('#stage')&&!e.target.closest('button,a')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+document.addEventListener('touchend',e=>{if(!tx)return;const a=e.changedTouches[0],x=a.clientX-tx[0],y=a.clientY-tx[1];tx=null;if(Math.abs(x)>70&&Math.abs(x)>2*Math.abs(y))vote(x>0?1:-1)});
+document.addEventListener('keydown',e=>{if(!$('#stage')||!$('.vote')||e.repeat||e.target.matches('input,select,textarea'))return;if(e.key=='ArrowRight')vote(1);if(e.key=='ArrowLeft')vote(-1)});
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+if(d.go){f={...blank(),...JSON.parse(d.go)};keep()}
+if(d.col){cc=cc==+d.col&&location.hash=='#cars'?-1:+d.col;cq='';location.hash=='#cars'?(show(),refocus(`[data-col="${d.col}"]`)):location.hash='cars'}
+if(d.save){const i=+d.save;saved=saved.includes(i)?saved.filter(x=>x!=i):[...saved,i];keep();if(location.hash=='#saved'){show();return}
+document.querySelectorAll(`[data-save="${i}"]`).forEach(b=>{const on=saved.includes(i);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'Saved':'I’d have it'})}
+if(d.lot){lots=lots.includes(d.lot)?lots.filter(x=>x!=d.lot):[...lots,d.lot];show();refocus(`[data-lot="${d.lot}"]`)}
+const go=()=>{keep();$('#stage').innerHTML=quiz();$('#prog').innerHTML=prog()};
+if(d.v&&t.classList.contains('vote')){vote(+d.v);return}
+if('skip' in d){skip.push(cur);ord.push(cur);go();refocus('[data-skip]')}
+if('undo' in d){const i=ord.pop();delete votes[i];skip=skip.filter(x=>x!=i);cur=i;go();refocus('.vote.full')}
+if(d.like){const i=d.like;if(votes[i]>0){delete votes[i];ord=ord.filter(x=>x!=i)}else{votes[i]=1;skip=skip.filter(x=>x!=i);ord=[...ord.filter(x=>x!=i),i]}const y=scrollY;show();scrollTo(0,y);refocus('[data-like]')}
+if(d.cc){cc=+d.cc;$('#cres').innerHTML=clist();document.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cc==cc))}
+if('restart' in d){votes={};ord=[];skip=[];cur='';keep();location.hash='home'}
+if('copy' in d){const t=taste(),b=C.filter(c=>!(votes[c.id]<0)).sort((a,b)=>fit(b,t)-fit(a,t)).slice(0,3).map(c=>c.n.replace(/&#x27;/g,'’').replace(/&amp;/g,'&')),x=`I’m ${an(kind(t)[0])}${kind(t)[0]}. My cars: ${b.join(', ')}. My code: ${code(t)}`;navigator.clipboard.writeText(x).then(()=>$('#cp').textContent='Copied. Go annoy someone with it.',()=>$('#cp').textContent=x)}
+if('ff' in d){ff=d.ff;$('#feed').innerHTML=flist();document.querySelectorAll('[data-ff]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ff==ff))}
+if('jump' in d){e.preventDefault();$('#share').scrollIntoView();refocus('#s-url')}
+if(d.gone){gone=gone.includes(d.gone)?gone.filter(x=>x!=d.gone):[...gone,d.gone];keep();if($('#feed'))$('#feed').innerHTML=flist();else show();refocus(`[data-gone="${d.gone}"]`)}
+if(d.k){f[d.k]=d.k=='pop'?+d.v:d.v;upd()}
+if(d.w){const i=+d.w;f.w=f.w.includes(i)?f.w.filter(x=>x!=i):[...f.w,i];f.so='fit';upd()}
+if('reset' in d){f=blank();show()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id=='cq'){cq=t.value;$('#cres').innerHTML=clist()}
+if(t.id=='pal'){pal=t.value.trim().toUpperCase();keep();$('#palr').innerHTML=palR()}
+if(t.id=='fb'){f.b=+t.value;$('#fbo').textContent=bl(f.b);t.setAttribute('aria-valuetext',bl(f.b));upd()}
+if(t.id=='so'){f.so=t.value;upd();refocus('#so')}});
+document.addEventListener('input',e=>{if(/^s-/.test(e.target.id)){dr[e.target.id]=e.target.value;keep()}});
+document.addEventListener('submit',e=>{e.preventDefault();const g=i=>$('#s-'+i).value.trim(),u=g('url');if(!/^https?:\/\//i.test(u)){$('#s-msg').textContent='That needs to be a web link.';return}
+const fb=/(^|\.)(facebook\.com|fb\.com)$/i.test(new URL(u).hostname);
+mine.unshift({id:'m'+Date.now(),car:C.find(c=>c.n.toLowerCase()==g('car').toLowerCase())?.id||'',name:g('car'),pr:+g('pr'),pl:g('pl'),tx:g('tx'),url:u,at:Date.now(),src:fb?'Facebook':new URL(u).hostname.replace(/^www\./,'')});dr={};ff='';msg='Shared. It’s at the top of the list.';keep();show(1);msg=''});
+addEventListener('hashchange',()=>show(1));
+setInterval(()=>LOTS.forEach(x=>{const m=left(x);document.querySelectorAll(`[data-t="${x.id}"]`).forEach(n=>n.textContent=clock(m));document.querySelectorAll(`[data-b="${x.id}"]`).forEach(n=>n.style.width=m/864e3+'%')}),1000);
+addEventListener('claude:export',e=>{if($('#list'))e.detail.setRows('#list',L.map(l=>({Car:l.car.n,Price:eur(l.pr),Year:''+l.yr,Km:l.km+',000',Place:l.pl+' '+l.co,Condition:l.cd,Text:l.tx,Saved:saved.includes(l.i)?'yes':'no'})))});
+show();
+}</script></body></html>
